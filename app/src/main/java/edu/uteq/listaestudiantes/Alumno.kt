@@ -4,12 +4,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Alumno(
-    val id: Long,
-    val foto: String?,
+    val id: Int,
     val nombres: String,
-    val correo: String?,
-    val paralelo: String,
-    val telefono: String?
+    val correo: String,
+    val telefono: String,
+    val foto: String
 )
 
 @Serializable

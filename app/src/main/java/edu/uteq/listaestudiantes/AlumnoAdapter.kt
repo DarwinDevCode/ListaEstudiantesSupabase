@@ -8,11 +8,12 @@ import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.TextView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.CircleCrop
+import com.bumptech.glide.request.RequestOptions
 
 class AlumnoAdapter(context: Context, private val alumnos: List<Alumno>) :
     ArrayAdapter<Alumno>(context, 0, alumnos) {
 
-    private val supabaseStorageUrl = "https://rfikxhubuuxbgsiwlbsl.supabase.co/storage/v1/object/public"
     private class ViewHolder(view: View) {
         val imgFoto: ImageView = view.findViewById(R.id.imgFoto)
         val txtNombres: TextView = view.findViewById(R.id.txtNombres)
@@ -36,19 +37,18 @@ class AlumnoAdapter(context: Context, private val alumnos: List<Alumno>) :
         val alumno = alumnos[position]
 
         viewHolder.txtNombres.text = alumno.nombres
-        viewHolder.txtCorreo.text = alumno.correo ?: "Sin correo"
-        viewHolder.txtTelefono.text = alumno.telefono ?: "Sin teléfono"
+        viewHolder.txtCorreo.text = alumno.correo.ifEmpty { "Sin correo" }
+        viewHolder.txtTelefono.text = alumno.telefono.ifEmpty { "Sin teléfono" }
 
-        val imageUrl = if (!alumno.foto.isNullOrEmpty()) {
-            supabaseStorageUrl + alumno.foto
-        } else ""
+        val imageUrl = "https://sga.uteq.edu.ec" + alumno.foto;
 
         Glide.with(context)
             .load(imageUrl)
-            .circleCrop()
+            .apply(RequestOptions.bitmapTransform(CircleCrop()))
             .placeholder(android.R.color.darker_gray)
             .error(android.R.color.holo_red_light)
             .into(viewHolder.imgFoto)
+
         return view
     }
 }
